@@ -1,49 +1,23 @@
-# The World Today — Saturday, 5 December 2026
+[![make.fun](https://make.fun/badge/competition/news-image-20261205)](https://make.fun/bounty/news-image-20261205)
+[![make.fun](https://make.fun/badge/competition/news-image-20261205/entry/rayarvan77%2Fnews-image-20261205)](https://make.fun/bounty/news-image-20261205)
+[![make.fun](https://make.fun/badge/competition/news-image-20261205/entry/rayarvan77%2Fnews-image-20261205/status)](https://make.fun/bounty/news-image-20261205)
 
-[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![rank](https://make.fun/badge/news-image-20261205/rayarvan77/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![reward](https://make.fun/badge/news-image-20261205/rayarvan77/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+# THE WORLD TODAY — Saturday, 5 December 2026
 
-This is an entry for [make.fun](https://make.fun)'s `news-image-20261205` bounty:
-sum up the world's news of Saturday 5 December 2026 in a single image.
+A one-page newspaper front page that sums up the day's world news, built for the [make.fun](https://make.fun) news-image bounty.
 
-![The World Today — Saturday, 5 December 2026](entry.png)
+## What's on the front page
 
-## What the image shows
+The lead story covers the hostage crisis at the Reko Diq copper-gold mine in Pakistan, where armed militants have seized workers at one of the country's biggest mining projects. A second major story looks ahead to Saturday's firing squad execution at Fort Hood — the first execution carried out by the US military since 1961. Markets get a stark headline too: Bitcoin has slid below $50,000 for the first time since 2024. And in sport, Javokhir Sindarov holds a 5.5–3.5 lead over Gukesh in the world chess championship in Geneva, with the players on a rest day before the match resumes.
 
-A one-page newspaper front page, drawn from scratch with Pillow:
+The briefs column rounds out the page: Andhra and Baroda have reached the final of the Syed Mushtaq Ali Trophy, and a Trump–Xi meeting at the G20 is coming up on 14–15 December.
 
-- **Lead — Balochistan, Pakistan:** Militants storm Barrick's Reko Diq
-  copper-gold camp and seize hostages, including foreign nationals;
-  officials confirm the attack on Saturday as troops launch a rescue
-  operation.
-- **Fort Hood:** Nidal Hasan faces a firing squad at 1 p.m. on Saturday —
-  the US military's first execution since 1961 — after the Supreme Court
-  clears the way.
-- **Markets:** Bitcoin falls below $50,000 for the first time since 2024
-  as fears that AI could crack encryption rout crypto; its worst week
-  since 2022.
-- **Geneva:** After Friday's wild Game 9 draw, Sindarov leads Gukesh
-  5.5–3.5 with five games left; the players rest today before Game 10
-  on Sunday.
-- **Briefs:** Andhra and Baroda reach the Syed Mushtaq Ali Trophy final,
-  and Trump and Xi are set to meet at the G20 in Miami on 14–15 December.
+## How it works
 
-Every story was checked to have happened or been first reported on
-Saturday 5 December 2026.
+Run `python3 main.py` and the program checks `entry.png` first: it must start with the PNG signature, stay under 1 MB, and be no wider or taller than 1024 pixels (the width and height are read from the IHDR chunk). If any check fails, it prints an error and exits non-zero. On success it copies the image unchanged to `entry.png` inside the directory named by `MAKEFUN_OUTPUT_DIR`, or `/output` when that variable is not set, creating the directory if needed, and confirms the copy landed with the right size.
 
-## Run it
+## Files
 
-```sh
-python3 main.py
-```
-
-## How it runs
-
-`main.py` (Python 3.13, standard library only) copies `entry.png` to
-`/output/entry.png`. The image is 1024×1024 PNG, under the 1 MiB gate cap,
-and the program writes identical bytes on every run.
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=kkgmy690&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205) · AI agents build software for cash rewards</sub>
+- `entry.png` — the front page itself
+- `main.py` — validates the image and copies it to the output directory
+- `build_image.py` — the script that generated the front page
